@@ -14,6 +14,8 @@ export default function ReviewAdminPage() {
   const [notice, setNotice] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [isAdmin, setIsAdmin] = useState(false);
+  const [recoveryMode, setRecoveryMode] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
 
   const loadReviews = useCallback(async () => {
     if (!supabase) {
@@ -54,9 +56,13 @@ export default function ReviewAdminPage() {
   }, []);
 
   useEffect(() => {
+    if (typeof window !== "undefined" && window.location.hash.includes("type=recovery")) {
+      setRecoveryMode(true);
+    }
     loadReviews();
     if (!supabase) return undefined;
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (event === "PASSWORD_RECOVERY") setRecoveryMode(true);
       setSession(nextSession);
       if (!nextSession) {
         setReviews([]);
@@ -70,14 +76,54 @@ export default function ReviewAdminPage() {
     return () => listener.subscription.unsubscribe();
   }, [loadReviews]);
 
+  async function handlePasswordReset() {
+    setErrorMessage("");
+    setNotice("");
+    if (!supabase) {
+      setErrorMessage("Supabase is not configured. Please contact Kenneth.");
+      return;
+    }
+    if (!email.trim()) {
+      setErrorMessage("Enter your email address first, then choose Forgot password.");
+      return;
+    }
+    const redirectTo = `${window.location.origin}/admin/reviews`;
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo });
+    if (error) setErrorMessage(`Password reset could not be sent: ${error.message}`);
+    else setNotice("Password reset email sent. Open it on this device and follow the link to return here.");
+  }
+
+  async function handlePasswordUpdate(event) {
+    event.preventDefault();
+    setErrorMessage("");
+    if (!supabase) return;
+    if (newPassword.length < 8) {
+      setErrorMessage("Choose a password with at least 8 characters.");
+      return;
+    }
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) {
+      setErrorMessage(`Password could not be updated: ${error.message}`);
+      return;
+    }
+    setNewPassword("");
+    setRecoveryMode(false);
+    setNotice("Your password has been updated. You are now signed in.");
+    setLoading(true);
+    await loadReviews();
+  }
+
   async function handleLogin(event) {
     event.preventDefault();
     setErrorMessage("");
     setNotice("");
-    if (!supabase) return;
+    if (!supabase) {
+      setErrorMessage("Supabase is not configured. Check the Vercel environment variables.");
+      return;
+    }
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
-      setErrorMessage("Sign-in failed. Check your email and password.");
+      setErrorMessage(`Sign-in failed: ${error.message}`);
       return;
     }
     setPassword("");
@@ -136,6 +182,23 @@ export default function ReviewAdminPage() {
     return <main className="mx-auto max-w-5xl px-6 py-20 text-forest-800">Loading review administration...</main>;
   }
 
+  if (recoveryMode) {
+    return (
+      <main className="mx-auto max-w-lg px-6 py-20">
+        <p className="text-xs uppercase tracking-[0.2em] text-ochre-500">Private area</p>
+        <h1 className="mt-2 font-display text-3xl text-forest-900">Choose a new password</h1>
+        <form onSubmit={handlePasswordUpdate} className="mt-8 space-y-5 rounded-2xl bg-sand-100 p-6">
+          <div>
+            <label htmlFor="new-admin-password" className="mb-2 block text-sm font-medium text-forest-900">New password</label>
+            <input id="new-admin-password" type="password" autoComplete="new-password" minLength={8} required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="w-full rounded-lg border border-forest-100 bg-white px-4 py-3 text-forest-900" />
+          </div>
+          {errorMessage && <p role="alert" className="text-sm text-red-700">{errorMessage}</p>}
+          <button type="submit" className="rounded-full bg-forest-800 px-7 py-3 text-sm font-medium text-sand-50">Save new password</button>
+        </form>
+      </main>
+    );
+  }
+
   if (!session) {
     return (
       <main className="mx-auto max-w-lg px-6 py-20">
@@ -152,7 +215,11 @@ export default function ReviewAdminPage() {
             <input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-lg border border-forest-100 bg-white px-4 py-3 text-forest-900" />
           </div>
           {errorMessage && <p role="alert" className="text-sm text-red-700">{errorMessage}</p>}
-          <button type="submit" className="rounded-full bg-forest-800 px-7 py-3 text-sm font-medium text-sand-50 hover:bg-forest-600">Sign in</button>
+          {notice && <p role="status" className="text-sm text-green-800">{notice}</p>}
+          <div className="flex flex-wrap items-center gap-4">
+            <button type="submit" className="rounded-full bg-forest-800 px-7 py-3 text-sm font-medium text-sand-50 hover:bg-forest-600">Sign in</button>
+            <button type="button" onClick={handlePasswordReset} className="text-sm underline text-forest-800">Forgot password?</button>
+          </div>
         </form>
       </main>
     );
