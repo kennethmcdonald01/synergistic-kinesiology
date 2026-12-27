@@ -1,3 +1,5 @@
+import ContactPhoneLink from "@/components/ContactPhoneLink";
+
 export default function Footer() {
   return (
     <footer className="border-t border-forest-100 bg-forest-900 py-12 text-sand-100">
@@ -11,14 +13,14 @@ export default function Footer() {
         <div className="text-sm">
           <p className="mb-2 font-body text-sand-50">Contact</p>
           <p>
-            <a href="tel:0488823762" className="hover:text-ochre-400">0488 823 762</a>
+            <ContactPhoneLink className="hover:text-ochre-400" />
           </p>
           <p>
             <a href="mailto:kenneth.mcdonald@hotmail.com" className="hover:text-ochre-400">
               kenneth.mcdonald@hotmail.com
             </a>
           </p>
-          <p className="mt-2 text-sage-300">Wembley Downs, Perth WA — address on booking confirmation</p>
+          <p className="mt-2 text-sage-300">Wembley Downs, Perth WA — address supplied when arranging an appointment</p>
         </div>
         <div className="text-sm">
           <p className="mb-2 font-body text-sand-50">Site</p>

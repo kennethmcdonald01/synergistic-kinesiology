@@ -30,7 +30,7 @@ export default function Home() {
                 href="/book-appointment"
                 className="rounded-full bg-forest-800 px-6 py-3 text-sm text-sand-50 shadow-lg shadow-forest-800/20 transition hover:-translate-y-0.5 hover:bg-forest-600"
               >
-                Book an appointment
+                Arrange an appointment
               </Link>
               <Link
                 href="/kinesiology"

@@ -10,8 +10,8 @@ export default function PricesPage() {
     <div className="mx-auto max-w-4xl px-6 py-16">
       <h1 className="font-display text-4xl text-forest-900">Prices &amp; Special Offers</h1>
       <p className="mt-4 text-forest-800">
-        Straightforward, transparent pricing. Get in touch if you'd like to
-        discuss a package that suits your needs.
+        Straightforward, transparent pricing. Contact Kenneth to discuss session packages
+        and an arrangement that suits your needs.
       </p>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -30,17 +30,18 @@ export default function PricesPage() {
           <p className="mt-2 font-display text-3xl text-forest-900">$120<span className="text-base font-body text-forest-800"> / hour</span></p>
           <ul className="mt-4 space-y-2 text-sm text-forest-800">
             <li>60-minute session — $120</li>
-            <li>Combine with a kinesiology session on the same visit</li>
+            <li>1.5 ATA (approximately 7 psi above atmospheric pressure)</li>
+            <li>95% oxygen delivered to the nose</li>
           </ul>
         </div>
       </div>
 
       <div className="mt-8 rounded-2xl bg-forest-100/40 p-8">
-        <h2 className="font-display text-xl text-forest-900">Bulk session packages</h2>
+        <h2 className="font-display text-xl text-forest-900">Discounts for multiple sessions</h2>
         <p className="mt-2 text-sm text-forest-800">
-          Significant discounts are available for multi-session packages paid in
-          full upfront — for both kinesiology and hyperbaric oxygen therapy. Get in
-          touch to discuss a package that fits your goals and budget.
+          Discounts are available when multiple sessions are booked and paid for upfront.
+          The discount depends on the number of sessions. Contact Kenneth to discuss the
+          package that best suits your needs before making a commitment.
         </p>
       </div>
 
@@ -48,15 +49,13 @@ export default function PricesPage() {
         <h2 className="font-display text-xl text-forest-900">A note on affordability</h2>
         <p className="mt-2 text-sm text-forest-800">
           These rates are open to negotiation. If your financial situation is, for
-          whatever reason, compromised, please don't let that stop you from
-          reaching out — I can help. Enquire and we'll find a way forward together.
+          whatever reason, compromised, please don't let that stop you from reaching
+          out — I can help. Enquire and we'll find a way forward together.
         </p>
       </div>
 
       <div className="mt-12">
-        <Link href="/book-appointment" className="rounded-full bg-forest-800 px-6 py-3 text-sm text-sand-50 hover:bg-forest-600">
-          Book an appointment
-        </Link>
+        <Link href="/book-appointment" className="rounded-full bg-forest-800 px-6 py-3 text-sm text-sand-50 hover:bg-forest-600">Arrange an appointment</Link>
       </div>
     </div>
   );
