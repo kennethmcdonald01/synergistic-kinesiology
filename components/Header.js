@@ -27,7 +27,7 @@ export default function Header() {
           href="/book-appointment"
           className="rounded-full bg-forest-800 px-5 py-2 text-sm font-body text-sand-50 transition hover:bg-forest-600"
         >
-          Book Now
+          Arrange an Appointment
         </Link>
       </div>
     </header>
