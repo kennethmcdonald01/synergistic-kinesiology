@@ -129,7 +129,14 @@ export default function Home() {
           </div>
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-ochre-500">Meet your practitioner</p>
-            <h2 className="mt-2 font-display text-3xl text-forest-900">Kenneth McDonald</h2>
+            <h2 className="mt-2 font-display text-3xl text-forest-900">Kenneth McDonald, MSc</h2>
+            <p className="mt-4 text-forest-800">
+              My professional background is in electrical and electronics
+              engineering, with a Master of Science in Industrial Robotics from
+              Cranfield University. This informs my thoughtful, systematic
+              approach to client care, combining personal attention with
+              complementary observations to increase situational awareness.
+            </p>
             <p className="mt-4 text-forest-800">
               What started as a hobby alongside a career as a professional engineer
               became 35 years of hands-on practice in kinesiology, pranic healing,

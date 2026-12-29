@@ -51,8 +51,22 @@ export default function HyperbaricPage() {
       </div>
 
       <section className="mt-12">
-        <h2 className="font-display text-2xl text-forest-900">Physiological monitoring and client wellbeing</h2>
+        <h2 className="font-display text-2xl text-forest-900">Increased situational awareness — an engineering-led approach to client care</h2>
         <p className="mt-4 text-forest-800">
+          My background in electrical and electronics engineering, together with
+          an MSc in Industrial Robotics from Cranfield University, informs my
+          approach to client care. I take a belt-and-braces approach: making
+          reasonable use of complementary observations to increase situational
+          awareness and reduce reliance on any single source of information.
+        </p>
+        <p className="mt-3 text-forest-800">
+          An important engineering principle is to avoid a single point of
+          failure. In this context, that means not relying on one instrument or
+          reading to establish your wellbeing. Instrumentation supports, rather
+          than replaces, personal attention, observation and communication. It
+          cannot guarantee safety or detect every problem.
+        </p>
+        <p className="mt-3 text-forest-800">
           Throughout each session, we observe blood oxygen saturation (SpO₂),
           heart rate and peripheral perfusion index (PI), alongside your comfort
           and communication with the operator.
