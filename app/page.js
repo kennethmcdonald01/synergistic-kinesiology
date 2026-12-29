@@ -41,6 +41,7 @@ export default function Home() {
               <Link href="/onboarding/adaptive" className="rounded-full border border-forest-800 px-6 py-3 text-sm text-forest-900 transition hover:bg-forest-100">
                 Personal patterns questionnaire
               </Link>
+              <Link href="/onboarding/preferences" className="rounded-full border border-forest-800 px-6 py-3 text-sm text-forest-900 transition hover:bg-forest-100">Behavioural preferences questionnaire</Link>
             </div>
             <p className="mt-4 text-sm text-ochre-600">
               ✦ First 15-minute consultation is free — no pressure, just a conversation.
