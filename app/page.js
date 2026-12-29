@@ -99,6 +99,21 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Emotional Digestion */}
+      <section className="mx-auto max-w-5xl px-6 py-16">
+        <div className="rounded-2xl bg-forest-100/40 p-8 md:p-12">
+          <p className="text-xs uppercase tracking-widest text-ochre-600">My approach to kinesiology</p>
+          <h2 className="mt-3 font-display text-3xl text-forest-900">Emotional Digestion</h2>
+          <p className="mt-4 text-lg text-forest-800">What happens when the mind knows the past is over, but the body still responds as though it were present?</p>
+          <p className="mt-4 text-forest-800">I use the term Emotional Digestion as my own metaphor for the way difficult emotional experiences may gradually become integrated. Just as digestion transforms food, emotional processing may change our relationship with experiences that once overwhelmed us.</p>
+          <p className="mt-4 text-forest-800">The nervous system learns to protect us. Sometimes those learned responses — muscular tension, restricted breathing, fear or withdrawal — persist for years or decades. Neuroscience suggests that emotional memories and learned responses can sometimes change when revisited in a different, supportive context.</p>
+          <p className="mt-4 text-forest-800">The aim is not to force an emotional release or forget the past, but to explore the possibility of greater freedom in the present. Feeling an emotion again may be part of that process, but is not sufficient on its own.</p>
+          <p className="mt-4 italic text-forest-800">— Kenneth McDonald</p>
+          <Link href="/emotional-digestion" className="mt-6 inline-block rounded-full bg-forest-800 px-6 py-3 text-sm text-sand-50">Explore the science and research →</Link>
+          <p className="mt-4 text-xs text-forest-800">Emotional Digestion is a metaphor, not a proven kinesiology treatment mechanism. Kinesiology does not replace qualified medical or mental health care.</p>
+        </div>
+      </section>
+
       {/* Meet your practitioner */}
       <section className="mx-auto max-w-6xl px-6 py-20">
         <div className="grid items-center gap-10 md:grid-cols-[minmax(0,320px)_1fr]">
