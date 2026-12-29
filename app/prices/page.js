@@ -31,7 +31,8 @@ export default function PricesPage() {
           <ul className="mt-4 space-y-2 text-sm text-forest-800">
             <li>60-minute session — $120</li>
             <li>1.5 ATA (approximately 7 psi above atmospheric pressure)</li>
-            <li>95% oxygen delivered to the nose</li>
+            <li>Nominal 95% oxygen supply via nasal cannula</li>
+            <li>Physiological wellbeing monitoring during sessions</li>
           </ul>
         </div>
       </div>
@@ -40,8 +41,10 @@ export default function PricesPage() {
         <h2 className="font-display text-xl text-forest-900">Discounts for multiple sessions</h2>
         <p className="mt-2 text-sm text-forest-800">
           Discounts are available when multiple sessions are booked and paid for upfront.
-          The discount depends on the number of sessions. Contact Kenneth to discuss the
-          package that best suits your needs before making a commitment.
+          The discount depends on the number of sessions. For prepaid hyperbaric packages,
+          additional chamber time may also be agreed, subject to individual suitability
+          and safe operating limits. Contact Kenneth to discuss options before making a
+          commitment.
         </p>
       </div>
 
