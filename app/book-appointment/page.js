@@ -18,6 +18,7 @@ export default function BookAppointmentPage() {
         arrange a suitable time.
       </p>
 
+      <p className="mt-5">Our free initial consultation helps establish realistic expectations and whether we can work together towards your desired outcome. <Link href="/suitability" className="underline text-forest-600">Is kinesiology right for me? — optional enquiry guide</Link></p>
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
         <div className="rounded-2xl bg-sand-100 p-7">
           <h2 className="font-display text-xl text-forest-900">Kinesiology</h2>
