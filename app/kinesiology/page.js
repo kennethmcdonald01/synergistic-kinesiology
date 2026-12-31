@@ -56,6 +56,7 @@ export default function KinesiologyPage() {
         </p>
       </div>
 
+      <div className="mt-8"><Link href="/suitability" className="underline text-forest-600">Is kinesiology right for me? — optional enquiry guide</Link></div>
       <div className="mt-12 flex flex-wrap gap-4">
         <Link href="/book-appointment" className="rounded-full bg-forest-800 px-6 py-3 text-sm text-sand-50 hover:bg-forest-600">
           Book a kinesiology session
