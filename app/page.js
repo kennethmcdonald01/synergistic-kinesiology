@@ -117,9 +117,9 @@ export default function Home() {
       {/* Meet your practitioner */}
       <section className="mx-auto max-w-6xl px-6 py-20">
         <div className="grid items-center gap-10 md:grid-cols-[minmax(0,320px)_1fr]">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl shadow-lg shadow-forest-900/10">
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl shadow-lg shadow-forest-900/10">
             <Image
-              src="/kenneth-mcdonald.jpeg"
+              src="/kenneth-mcdonald.webp"
               alt="Kenneth McDonald, practitioner at Synergistic Kinesiology"
               fill
               sizes="(min-width: 768px) 320px, 90vw"
