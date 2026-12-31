@@ -17,11 +17,11 @@ export default function PricesPage() {
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl border border-forest-100 bg-sand-50 p-8">
           <p className="text-xs uppercase tracking-[0.2em] text-ochre-500">Kinesiology</p>
-          <p className="mt-2 font-display text-3xl text-forest-900">$200<span className="text-base font-body text-forest-800"> / hour</span></p>
+          <p className="mt-2 font-display text-3xl text-forest-900">$220<span className="text-base font-body text-forest-800"> / hour</span></p>
           <ul className="mt-4 space-y-2 text-sm text-forest-800">
             <li>First-time 15-minute consultation — free</li>
-            <li>60-minute session — $200</li>
-            <li>90-minute session — $300</li>
+            <li>60-minute session — $220</li>
+            <li>90-minute session — $330</li>
           </ul>
         </div>
 
@@ -40,7 +40,7 @@ export default function PricesPage() {
         <h2 className="font-display text-xl text-forest-900">Discounts for multiple sessions</h2>
         <p className="mt-2 text-sm text-forest-800">
           Discounts are available when multiple sessions are booked and paid for upfront.
-          The discount depends on the number of sessions. Contact Kenneth to discuss the
+          For hyperbaric oxygen sessions, extended chamber time may also be available where appropriate. Contact Kenneth to discuss the
           package that best suits your needs before making a commitment.
         </p>
       </div>
@@ -48,9 +48,7 @@ export default function PricesPage() {
       <div className="mt-8 rounded-2xl border border-ochre-400/40 bg-white p-8">
         <h2 className="font-display text-xl text-forest-900">A note on affordability</h2>
         <p className="mt-2 text-sm text-forest-800">
-          These rates are open to negotiation. If your financial situation is, for
-          whatever reason, compromised, please don't let that stop you from reaching
-          out — I can help. Enquire and we'll find a way forward together.
+          If you are on a low income or experiencing financial hardship, please do not let cost prevent you from reaching out. Fees are open to discussion, and lower-cost options or alternative pathways can be explored during your free initial consultation.
         </p>
       </div>
 
