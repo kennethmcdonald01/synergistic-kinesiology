@@ -1,82 +1,35 @@
-# Your website — how to make changes
+# Synergistic Kinesiology website
 
-This website is built with a system called Next.js. You don't need to learn to
-code — you can ask **Claude** to make changes for you, in plain English. This
-guide explains how.
+This is the Next.js source repository for synergistickinesiology.com.au.
 
-## The three places this website lives
+## How changes are managed
 
-1. **The code** — sits in a folder on your computer (or in "Claude Code" / "Claude
-   Cowork", which can also work directly on it for you).
-2. **GitHub** — an online backup/version-history of that folder.
-3. **Vercel** — takes whatever is on GitHub and turns it into the live website,
-   automatically, every time something changes.
+All website development must follow [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md). That workflow is the authority for inspecting the current state, planning changes, protecting working versions, testing, previewing, obtaining Kenneth's approval and releasing to production.
 
-So the normal flow for any change is:
-**Ask Claude to edit a file → Claude saves it → it gets pushed to GitHub → Vercel
-updates the live site within about a minute.**
+**Important:** Do not push routine development changes directly to the production branch. Work on a feature branch, review the Vercel Preview Deployment, and obtain explicit approval before merging or publishing.
 
-## The easiest way: Claude Code or Claude Cowork
+## Main technologies
+- Next.js 14 and React 18
+- Vercel deployment
+- Supabase integration (where configured)
+- GitHub for source control and change history
 
-If you have the Claude desktop app, open this project folder in **Claude Code**
-(for direct file/code edits) or **Claude Cowork** (for a more guided,
-non-technical experience) and just type what you want in plain English, for example:
+## Project structure
+- app/ — routes and page components
+- components/ — shared interface components
+- content/ — content such as blog entries
+- lib/ — shared application logic
+- public/ — static assets
 
-- "Change my phone number in the footer to 04XX XXX XXX"
-- "Add a new blog post about how kinesiology helped with sleep issues"
-- "Change the kinesiology price from $200 to $220 an hour"
-- "Add a photo of me to the home page"
+## Before starting a new development session
+1. Read DEVELOPMENT_WORKFLOW.md.
+2. Inspect the current GitHub branch, latest commit and working state.
+3. Check the latest Vercel production deployment and any active preview deployments.
+4. Read the relevant implementation and the latest project handover.
+5. Confirm the requested change and acceptance criteria before editing.
 
-Claude will make the edit, and can also run the commands to save it to GitHub
-for you (git add, commit, push) if you ask it to — just say "save this and push
-it to GitHub" when you're happy with a change.
+## Deployment and configuration
+See [DEPLOYMENT.md](DEPLOYMENT.md) for environment and service configuration notes. Never put secrets, API keys, Supabase service-role keys, client data or credentials in this repository. Configure secrets only in the appropriate secure environment settings.
 
-## Adding a new blog post yourself (no Claude needed, if you want)
-
-1. Go to the `content/blog` folder.
-2. Copy one of the existing `.md` files and rename it, e.g. `my-new-post.md`.
-3. At the top, edit the `title`, `date` (format YYYY-MM-DD) and `excerpt`.
-4. Write your post underneath in plain text. Use `##` before a line to make it
-   a heading.
-5. Save. Push to GitHub (or ask Claude to do this step). It'll appear on the
-   live blog automatically.
-
-## Changing prices, text, or contact details
-
-Most of the page text lives in the matching page file inside the `app` folder,
-for example:
-
-- Home page → `app/page.js`
-- Kinesiology page → `app/kinesiology/page.js`
-- Hyperbaric page → `app/hyperbaric-oxygen-therapy/page.js`
-- Prices page → `app/prices/page.js`
-- Contact page → `app/contact/page.js`
-
-You can open any of these and just tell Claude "in this file, change X to Y" —
-you don't need to touch the surrounding code yourself.
-
-## Turning on the mailing list pop-up properly
-
-Right now the sign-up pop-up works, but new sign-ups just get logged quietly
-instead of landing in a real mailing list, until you connect Mailchimp (free for
-up to 500 contacts). Steps are in `DEPLOYMENT.md` under "Connect the mailing
-list."
-
-## Turning on the chat widget
-
-The live chat bubble is built in but switched off until you create a free
-Tawk.to account and add two IDs as environment variables. Steps are in
-`DEPLOYMENT.md` under "Connect live chat."
-
-## Turning on real online booking
-
-The booking page currently points at placeholder Cal.com links. Steps to set up
-your two free Cal.com event types (Kinesiology, Hyperbaric Oxygen) are in
-`DEPLOYMENT.md` under "Connect online booking."
-
-## If something breaks
-
-Don't panic — nothing you do here can damage the live website until it's pushed
-to GitHub. If a change looks wrong, tell Claude "please undo that last change"
-or "revert to the previous version," and it can use GitHub's history to roll it
-back.
+## Safety
+Production changes, Supabase schema/RLS/authentication changes, domain/DNS changes and changes affecting client information require separate explicit approval. A successful build alone does not prove a feature is safe or works correctly.
