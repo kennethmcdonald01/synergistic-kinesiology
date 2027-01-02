@@ -1,0 +1,48 @@
+name: Supabase keep-alive
+
+on:
+  schedule:
+    # Run every six hours, indefinitely.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: Check Supabase project ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [A, B]
+    steps:
+      - name: Check required credentials
+        env:
+          PROJECT_URL: ${{ matrix.project == 'A' && secrets.SUPABASE_PROJECT_A_URL || secrets.SUPABASE_PROJECT_B_URL }}
+          ANON_KEY: ${{ matrix.project == 'A' && secrets.SUPABASE_PROJECT_A_ANON_KEY || secrets.SUPABASE_PROJECT_B_ANON_KEY }}
+        run: |
+          if [ -z "$PROJECT_URL" ] || [ -z "$ANON_KEY" ]; then
+            echo "::error::Missing GitHub Actions secrets for Supabase project ${{ matrix.project }}."
+            exit 1
+          fi
+
+      - name: Send Supabase API health request
+        env:
+          PROJECT_URL: ${{ matrix.project == 'A' && secrets.SUPABASE_PROJECT_A_URL || secrets.SUPABASE_PROJECT_B_URL }}
+          ANON_KEY: ${{ matrix.project == 'A' && secrets.SUPABASE_PROJECT_A_ANON_KEY || secrets.SUPABASE_PROJECT_B_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          URL="${PROJECT_URL%/}/rest/v1/"
+          CODE=$(curl --silent --show-error --output /tmp/supabase-response.json --write-out "%{http_code}" \
+            --max-time 30 \
+            -H "apikey: $ANON_KEY" \
+            -H "Authorization: Bearer $ANON_KEY" \
+            -H "Accept: application/openapi+json" \
+            "$URL")
+          echo "Project ${{ matrix.project }} returned HTTP $CODE"
+          if [ "$CODE" -lt 200 ] || [ "$CODE" -ge 300 ]; then
+            cat /tmp/supabase-response.json
+            exit 1
+          fi
